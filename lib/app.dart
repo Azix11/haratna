@@ -1,4 +1,5 @@
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -61,7 +62,15 @@ class _HaratnaAppState extends State<HaratnaApp> {
             ...GlobalMaterialLocalizations.delegates,
           ],
           routerConfig: _router,
-          builder: (context, child) => PhoneFrame(child: child!),
+          // كل الشاشات فوقها لوحة خضراء، فالساعة والبطارية بيضاء.
+          builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.light.copyWith(
+              statusBarColor: Colors.transparent,
+              systemNavigationBarColor: Colors.transparent,
+              systemNavigationBarIconBrightness: Brightness.dark,
+            ),
+            child: PhoneFrame(child: child!),
+          ),
         ),
       ),
     );
